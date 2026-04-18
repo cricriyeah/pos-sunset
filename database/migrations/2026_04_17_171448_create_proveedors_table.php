@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('proveedors', function (Blueprint $table) {
+            $table->id();
+            $table->string('nombre');
+            $table->string('empresa')->nullable();
+            $table->string('correo')->nullable();
+            $table->string('telefono')->nullable();
+            $table->string('ciudad')->nullable();
+            $table->text('descripcion')->nullable(); // productos/servicios que ofrece
+            $table->enum('estado', ['activo', 'inactivo', 'pendiente'])->default('activo');
+            $table->text('comentarios')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('proveedors');
+    }
+};

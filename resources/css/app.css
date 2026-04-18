@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --color-page-bg: #FAF5F0;
+        --color-page-bg-alt: #F3EBE0;
+        --color-page-text: #2C1A0E;
+        --color-sc-primary: #E6846A;
+        --color-sc-primary-dark: #B5432E;
+        --color-sc-contrast: #53B076;
+    }
+
+    body {
+        @apply bg-[var(--color-page-bg)] text-[var(--color-page-text)] font-sans antialiased selection:bg-sc-primary selection:text-white;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply font-sans font-semibold uppercase tracking-[0.1em];
+    }
+
+    .lux-card {
+        @apply bg-white border border-sunset-sand shadow-sutil rounded-lg;
+    }
+
+    .lux-transition {
+        @apply transition-all duration-300 ease-standard;
+    }
+}
